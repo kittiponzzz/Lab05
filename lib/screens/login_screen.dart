@@ -16,15 +16,19 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _obscurePassword = true;
   bool _rememberMe = false; // State สำหรับ Remember Me
   Map<String, String>? _registrationData; // เก็บข้อมูลจากการลงทะเบียน
+  bool _initialized = false;
 
   @override
-  void initState() {
-    super.initState();
-    // รับข้อมูลจากการลงทะเบียน (ถ้ามี)
-    _registrationData = ModalRoute.of(context)?.settings.arguments as Map<String, String>?;
-    if (_registrationData != null) {
-      _emailController.text = _registrationData!['email'] ?? '';
-      _passwordController.text = _registrationData!['password'] ?? '';
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_initialized) {
+      _initialized = true;
+      // รับข้อมูลจากการลงทะเบียน (ถ้ามี)
+      _registrationData = ModalRoute.of(context)?.settings.arguments as Map<String, String>?;
+      if (_registrationData != null) {
+        _emailController.text = _registrationData!['email'] ?? '';
+        _passwordController.text = _registrationData!['password'] ?? '';
+      }
     }
   }
 
@@ -76,7 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const Icon(
                 Icons.account_circle,
                 size: 100,
-                color: Colors.indigo,
+                color: Colors.red,
               ),
               const SizedBox(height: 32),
 
@@ -159,7 +163,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: _handleLogin,
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  backgroundColor: Colors.indigo,
+                  backgroundColor: Colors.red,
                   foregroundColor: Colors.white,
                 ),
                 child: const Text(

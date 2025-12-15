@@ -63,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               const CircleAvatar(
                 radius: 60,
-                backgroundColor: Colors.indigo,
+                backgroundColor: Colors.red,
                 child: Icon(
                   Icons.person,
                   size: 60,
@@ -85,19 +85,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     children: [
                       ListTile(
-                        leading: const Icon(Icons.person, color: Colors.indigo),
+                        leading: const Icon(Icons.person, color: Colors.red),
                         title: const Text('ชื่อ'),
                         subtitle: Text(userName),
                       ),
                       const Divider(),
                       ListTile(
-                        leading: const Icon(Icons.email, color: Colors.indigo),
+                        leading: const Icon(Icons.email, color: Colors.red),
                         title: const Text('อีเมล'),
                         subtitle: Text(userEmail),
                       ),
                       const Divider(),
                       ListTile(
-                        leading: const Icon(Icons.phone, color: Colors.indigo),
+                        leading: const Icon(Icons.phone, color: Colors.red),
                         title: const Text('เบอร์โทร'),
                         subtitle: Text(_user?.phone ?? '-'),
                       ),
@@ -147,7 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 (route) => false,
               );
             },
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            style: ElevatedButton.styleFrom(backgroundColor: const Color.fromARGB(255, 126, 14, 6)),
             child: const Text('ออกจากระบบ'),
           ),
         ],

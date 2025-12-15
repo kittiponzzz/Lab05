@@ -104,7 +104,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const Icon(
                 Icons.person_add,
                 size: 80,
-                color: Colors.indigo,
+                color: Colors.red,
               ),
               const SizedBox(height: 32),
 
@@ -217,7 +217,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 onPressed: _handleRegister,
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  backgroundColor: Colors.indigo,
+                  backgroundColor: Colors.red,
                   foregroundColor: Colors.white,
                 ),
                 child: const Text(
